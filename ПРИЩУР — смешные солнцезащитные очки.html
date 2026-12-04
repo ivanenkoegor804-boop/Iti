@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ПРИЩУР — очки, после которых ты больше не щуришься</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700;800&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#fff4a8;--fg:#2a1b00;--ac:#ff4d1c;--card:#fff9d0;--mut:#6b5a1f;--lens:#1a1740;--btnfg:#1b0f00;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+body.on{--bg:#14123a;--fg:#f4f0ff;--ac:#ff8fb1;--card:#201d52;--mut:#b0aae6;color-scheme:dark}
+*{box-sizing:border-box}
+html{height:auto;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 1.05rem/1.55 "Onest",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;transition:background-color 1.1s,color 1.1s;overflow-x:hidden}
+h1,h2,h3,.logo,.price{font-family:"Unbounded","Arial Black",Impact,sans-serif;font-weight:800;line-height:1.08;margin:0}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{font-size:1.15rem;letter-spacing:.02em}
+.cart{font-weight:600;font-size:.95rem}
+.hero{position:relative;padding:28px 0 72px}
+.sun{position:absolute;right:-90px;top:-60px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle,#fff 0 18%,#ffe45c 40%,rgba(255,170,0,.55) 62%,rgba(255,170,0,0) 72%);animation:pulse 2.4s ease-in-out infinite;transition:transform 1.2s,opacity 1.2s;z-index:0}
+body.on .sun{transform:scale(.22) translate(-160px,120px);opacity:.9;animation:none}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.hero>*{position:relative;z-index:1}
+h1{font-size:clamp(1.8rem,7.2vw,3.9rem);max-width:15ch}
+.lead{font-size:1.2rem;max-width:34ch;margin:22px 0 28px;font-weight:500}
+.glasses{display:block;width:min(430px,88%);margin:6px 0 26px;transform:rotate(-14deg) translateY(-14px);transform-origin:50% 100%;transition:transform .9s cubic-bezier(.3,1.6,.5,1)}
+body.on .glasses{transform:none}
+.lensfill{fill:var(--lens);stroke:var(--fg);stroke-width:7;transition:stroke 1.1s}
+.glint{fill:#fff;opacity:.55}
+.frame{stroke:var(--fg);stroke-width:7;fill:none;stroke-linecap:round;transition:stroke 1.1s}
+.btn{appearance:none;border:0;background:var(--ac);color:var(--btnfg);font:700 1.05rem "Onest",sans-serif;padding:16px 26px;border-radius:14px;cursor:pointer;transition:transform .15s,background-color 1.1s}
+.btn:hover{transform:translateY(-2px) rotate(-1deg)}
+.btn:active{transform:scale(.97)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--fg);outline-offset:3px}
+.note{margin:14px 0 0;color:var(--mut);font-size:.95rem;max-width:44ch;min-height:3em}
+/* everything below the hero is washed out by the "sun" until glasses are on */
+.wash{transition:filter 1.2s}
+body:not(.on) .wash{filter:brightness(1.55) contrast(.5) blur(1.6px)}
+section{padding:56px 0;border-top:3px solid var(--fg);transition:border-color 1.1s}
+h2{font-size:clamp(1.4rem,5vw,2.3rem);margin-bottom:30px;max-width:20ch}
+.feat{display:grid;grid-template-columns:1fr;gap:6px 36px;padding:22px 0;border-top:1px solid var(--mut)}
+.feat:first-of-type{border-top:0;padding-top:0}
+.feat h3{font-size:1.15rem}
+.feat p{margin:0;color:var(--mut)}
+@media(min-width:720px){.feat{grid-template-columns:1fr 1.3fr;align-items:baseline}}
+.models{display:grid;gap:18px;grid-template-columns:1fr}
+@media(min-width:720px){.models{grid-template-columns:repeat(3,1fr)}}
+.model{background:var(--card);padding:22px;border-radius:26px 8px 26px 8px;display:flex;flex-direction:column;gap:10px;transition:background-color 1.1s}
+.model:nth-child(2){border-radius:8px 26px 8px 26px}
+.model svg{width:100%;height:auto}
+.model h3{font-size:1.02rem}
+.model p{margin:0;color:var(--mut);font-size:.96rem;flex:1}
+.model .btn{padding:12px 16px;font-size:.95rem}
+.p{font-weight:700}
+blockquote{margin:0 0 26px;padding-left:18px;border-left:6px solid var(--ac);font-size:1.12rem;max-width:52ch;transition:border-color 1.1s}
+blockquote cite{display:block;margin-top:6px;font-style:normal;color:var(--mut);font-size:.92rem}
+.final{background:var(--ac);color:var(--btnfg);border-radius:30px;padding:40px 24px;transition:background-color 1.1s}
+.price{font-size:clamp(2.4rem,11vw,5rem)}
+.final p{max-width:40ch;font-weight:500;font-size:1.1rem}
+.final .btn{background:var(--btnfg);color:#fff}
+footer{padding:36px 0 60px;color:var(--mut);font-size:.88rem;max-width:56ch}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--fg);color:var(--bg);padding:14px 20px;border-radius:14px;font-weight:600;max-width:90vw;text-align:center;transition:transform .35s;z-index:20}
+.toast.show{transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">ПРИЩУР</div>
+    <div class="cart">Корзина: <span id="cnt">0</span></div>
+  </header>
+
+  <div class="hero">
+    <div class="sun" aria-hidden="true"></div>
+    <h1>Хватит щуриться. Морщины — платная опция.</h1>
+    <p class="lead">Очки ПРИЩУР защищают от солнца, от бывших и от людей, которым ты должен денег.</p>
+    <svg class="glasses" viewBox="0 0 400 170" role="img" aria-label="Солнцезащитные очки">
+      <path class="frame" d="M178 70 Q200 50 222 70"/>
+      <path class="frame" d="M22 62 L4 40 M378 62 L396 40"/>
+      <rect class="lensfill" x="22" y="44" width="156" height="104" rx="40"/>
+      <rect class="lensfill" x="222" y="44" width="156" height="104" rx="40"/>
+      <path class="glint" d="M50 70 L84 70 L56 118 L40 118 Z"/>
+      <path class="glint" d="M250 70 L284 70 L256 118 L240 118 Z"/>
+    </svg>
+    <button class="btn" id="wear" type="button">Надеть очки</button>
+    <p class="note" id="note">Яркость сейчас 11 из 10. Всё, что ниже, читается плохо. Это не баг, это наш отдел маркетинга.</p>
+  </div>
+
+  <div class="wash">
+    <section>
+      <h2>Что ты получишь за 1 990 ₽</h2>
+      <div class="feat"><h3>Защита UV400</h3><p>Теперь солнце смотрит на тебя, а не ты на него. Впервые за миллиард лет победа за людьми.</p></div>
+      <div class="feat"><h3>Режим «Не узнал»</h3><p>Встретил бывшую, начальника или соседа с дрелью в субботу? Надел очки, ускорил шаг, стал загадочным. Ничего не было.</p></div>
+      <div class="feat"><h3>Переживут всё</h3><p>На них садился кот, тесть и один раз сам производитель. Оправа цела. Производитель — не уверены.</p></div>
+      <div class="feat"><h3>Загадочность +40%</h3><p>Даже если ты просто смотришь в телефон на остановке. Особенно если в телефоне открыт калькулятор.</p></div>
+    </section>
+
+    <section>
+      <h2>Выбери себя</h2>
+      <div class="models">
+        <div class="model">
+          <svg viewBox="0 0 200 80" aria-hidden="true"><path d="M12 22h176v10q0 36-40 36-30 0-42-26-12 26-42 26-40 0-40-36z" fill="var(--lens)" stroke="var(--fg)" stroke-width="5" stroke-linejoin="round"/></svg>
+          <h3>«Пенсионер на Бали»</h3>
+          <p>Классическая «авиатор». Делает из тебя человека, у которого есть план на жизнь и яхта. Плана нет, но взгляд есть.</p>
+          <div class="p">1 990 ₽</div>
+          <button class="btn buy" type="button">В корзину</button>
+        </div>
+        <div class="model">
+          <svg viewBox="0 0 200 80" aria-hidden="true"><rect x="10" y="20" width="82" height="46" rx="8" fill="var(--lens)" stroke="var(--fg)" stroke-width="5"/><rect x="108" y="20" width="82" height="46" rx="8" fill="var(--lens)" stroke="var(--fg)" stroke-width="5"/><path d="M92 32h16" stroke="var(--fg)" stroke-width="5"/></svg>
+          <h3>«Следователь без дела»</h3>
+          <p>Строгие прямоугольники. Все вокруг вдруг вспоминают, что где-то забыли заплатить налоги.</p>
+          <div class="p">2 190 ₽</div>
+          <button class="btn buy" type="button">В корзину</button>
+        </div>
+        <div class="model">
+          <svg viewBox="0 0 200 80" aria-hidden="true"><circle cx="54" cy="42" r="30" fill="var(--lens)" stroke="var(--fg)" stroke-width="5"/><circle cx="146" cy="42" r="30" fill="var(--lens)" stroke="var(--fg)" stroke-width="5"/><path d="M84 38q16-10 32 0" fill="none" stroke="var(--fg)" stroke-width="5"/></svg>
+          <h3>«Муж, которому всё равно»</h3>
+          <p>Маленькие круглые. Идеальны, чтобы молча смотреть на закат, пока жена выбирает, куда пойти ужинать.</p>
+          <div class="p">1 790 ₽</div>
+          <button class="btn buy" type="button">В корзину</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Нам пишут (мы почти ничего не меняли)</h2>
+      <blockquote>«Надел очки — и начальник сам перестал просить сделать отчёт. Думаю, он просто испугался.»<cite>Андрей, 34, менеджер среднего звена</cite></blockquote>
+      <blockquote>«Муж сказал, что я в них похожа на шпионку. Теперь я шпионка. Он ничего не знает.»<cite>Лариса, 41, «домохозяйка» в кавычках</cite></blockquote>
+      <blockquote>«Купил три пары. Одну ношу, вторую теряю, третью ищу первую. Рекомендую.»<cite>Борис, 52, коллекционер потерянных вещей</cite></blockquote>
+    </section>
+
+    <section>
+      <div class="final">
+        <div class="price">1 990 ₽</div>
+        <p>Это дешевле косметолога. Это дешевле ссоры на тему «чего ты на меня так смотришь?». И уж точно дешевле, чем объяснять всем, что ты не злишься, а просто светит солнце.</p>
+        <button class="btn buy" type="button">Хочу очки, не хочу морщин</button>
+      </div>
+    </section>
+
+    <footer>Очки не лечат от плохих решений. Но выглядеть в них будешь так, будто принимаешь только хорошие. ПРИЩУР — шутка, но очки ты, скорее всего, всё равно захочешь.</footer>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+(function(){
+  var b=document.body,btn=document.getElementById('wear'),note=document.getElementById('note'),
+      cnt=document.getElementById('cnt'),toast=document.getElementById('toast'),n=0,t;
+  btn.addEventListener('click',function(){
+    var on=b.classList.toggle('on');
+    btn.textContent=on?'Снять очки (зачем?)':'Надеть очки';
+    note.textContent=on?'Вот. Видишь? Ты уже выглядишь дороже. Прокрути вниз и убедись.':'Яркость сейчас 11 из 10. Всё, что ниже, читается плохо. Это не баг, это наш отдел маркетинга.';
+  });
+  var msgs=['Добавлено. Жена ещё не знает.','Ещё одни! Твой взгляд скажет спасибо.','Корзина полна загадочности.','Мы бы остановили тебя, но не будем.','Три пары? Ты явно что-то скрываешь. Нам нравится.'];
+  Array.prototype.forEach.call(document.querySelectorAll('.buy'),function(el){
+    el.addEventListener('click',function(){
+      cnt.textContent=++n;
+      toast.textContent=msgs[(n-1)%msgs.length];
+      toast.classList.add('show');
+      clearTimeout(t);t=setTimeout(function(){toast.classList.remove('show')},2400);
+    });
+  });
+})();
+</script>
+</body>
+</html>
